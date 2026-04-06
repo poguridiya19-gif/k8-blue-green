@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-blue
+  namespace: roboshop
+  labels:
+    project: roboshop
+    purpose: blue-green
+    colour: green
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      project: roboshop
+      purpose: blue-green
+      colour: green
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        purpose: blue-green
+        colour: green
+    spec:
+      containers:
+      - name: nginx-blue
+        version: nginx:latest
